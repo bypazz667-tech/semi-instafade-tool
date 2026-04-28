@@ -228,7 +228,7 @@ def generate_skin(path: str, hitcircleoverlay_hd: bool, hitcircle_hd: bool,
     (By delete, I mean make copies of all items as a 1x1 transparent image.)
 
     Next, I paste the new nums from <new_nums> to the nums directory, and
-    edit the skin.ini to change hitcircleoverlayOverlap. If all items are HD, we
+    edit the skin.ini to change hitcircleoverlap. If all items are HD, we
     divide the size of the hitcircleoverlay by 2. If not, we take the size of the
     hitcircleoverlay as our overlap.
     """
@@ -295,7 +295,7 @@ def generate_skin(path: str, hitcircleoverlay_hd: bool, hitcircle_hd: bool,
     for i, item in enumerate(data):
         if b'[Fonts]' in item:
             fonts_index = i
-        if b'hitcircleoverlayOverlap' in item:
+        if b'hitcircleoverlap' in item:
             line_index = i
 
             # if line_index is -1, that means it wasn't found. we can append it
@@ -304,17 +304,17 @@ def generate_skin(path: str, hitcircleoverlay_hd: bool, hitcircle_hd: bool,
     if line_index != -1:
         if all([hitcircleoverlay_hd, hitcircle_hd, num_hd]):
             size = int(new_nums[0].size[0] / 2)
-            data[line_index] = b'hitcircleoverlayOverlap: ' + f'{size}\n'.encode()
+            data[line_index] = b'hitcircleoverlap: ' + f'{size}\n'.encode()
         else:
             size = int(new_nums[0].size[0])
-            data[line_index] = b'hitcircleoverlayOverlap: ' + f'{size}\n'.encode()
+            data[line_index] = b'hitcircleoverlap: ' + f'{size}\n'.encode()
     else:
         if all([hitcircleoverlay_hd, hitcircle_hd, num_hd]):
             size = int(new_nums[0].size[0] / 2)
-            data.insert(fonts_index + 1, b'hitcircleoverlayOverlap: ' + f'{size}\n'.encode())
+            data.insert(fonts_index + 1, b'hitcircleoverlap: ' + f'{size}\n'.encode())
         else:
             size = int(new_nums[0].size[0])
-            data.insert(fonts_index + 1, b'hitcircleoverlayOverlap: ' + f'{size}\n'.encode())
+            data.insert(fonts_index + 1, b'hitcircleoverlap: ' + f'{size}\n'.encode())
 
     # i also want to remove all combo colours and replace it with (255, 255, 255).
     
